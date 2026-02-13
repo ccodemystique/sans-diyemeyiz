@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>🎰 Kader Çevirici</title>
+
+<style>
+body {
+  background: radial-gradient(circle at top, #2b2b45, #14141f);
+  color: #fff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.box {
+  background: #0f0f17;
+  padding: 35px 45px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+h2 {
+  margin-bottom: 6px;
+}
+
+p {
+  opacity: 0.8;
+  margin-bottom: 22px;
+}
+
+.slots {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.slot {
+  background: #1e1e2b;
+  padding: 18px 22px;
+  margin: 0 8px;
+  border-radius: 10px;
+  min-width: 90px;
+  font-size: 22px;
+  transition: transform 0.2s;
+}
+
+button {
+  background: linear-gradient(135deg, #ff3b8d, #ff6fb1);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.result {
+  margin-top: 16px;
+  font-size: 18px;
+  min-height: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>🎰 Kader Çevirici</h2>
+  <p>Şans mı? Yoksa kader mi?</p>
+
+  <div class="slots">
+    <div class="slot" id="s1">?</div>
+    <div class="slot" id="s2">?</div>
+    <div class="slot" id="s3">?</div>
+  </div>
+
+  <button onclick="spin()">ÇEVİR</button>
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+const temp = ["Çok Para", "Lüks Hayat", "Başarı", "Şöhret", "Güç"];
+
+function spin() {
+  result.textContent = "Dönüyor...";
+
+  let count = 0;
+
+  const interval = setInterval(() => {
+    s1.textContent = temp[Math.floor(Math.random() * temp.length)];
+    s2.textContent = temp[Math.floor(Math.random() * temp.length)];
+    s3.textContent = temp[Math.floor(Math.random() * temp.length)];
+    count++;
+  }, 100); // 0.1 saniyede bir değişir
+
+  setTimeout(() => {
+    clearInterval(interval);
+
+    // KADER
+    s1.textContent = "Sen";
+    s2.textContent = "Sen";
+    s3.textContent = "Sen";
+
+    result.textContent = "Buna şans diyemeyiz.";
+  }, 1200); // 1.2 saniye döner
+}
+</script>
